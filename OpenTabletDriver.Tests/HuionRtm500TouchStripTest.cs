@@ -40,6 +40,8 @@ namespace OpenTabletDriver.Tests
         [InlineData("08 E0 01 01 02 00 00 00 00 00 0F 00", 1)]
         [InlineData("08 E0 01 01 04 00 00 00 00 00 11 00", 2)]
         [InlineData("08 E0 01 01 08 00 00 00 00 00 11 00", 3)]
+        [InlineData("08 E0 01 01 10 00 00 00 00 00 11 00", 4)]
+        [InlineData("08 E0 01 01 20 00 00 00 00 00 11 00", 5)]
         public void Express_Keys_Are_Parsed_As_Aux_Buttons(string report, int pressedButton)
         {
             var parsed = _parser.Parse(ToBytes(report));

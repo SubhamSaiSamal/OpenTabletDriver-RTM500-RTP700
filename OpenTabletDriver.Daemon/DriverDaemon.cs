@@ -480,6 +480,13 @@ namespace OpenTabletDriver.Daemon
 
             if (pointer is IMouseButtonHandler mouseButtonHandler)
                 bindingServiceProvider.AddService(() => mouseButtonHandler);
+            else if (DesktopInterop.RelativePointer is IMouseButtonHandler detachedMouseButtonHandler)
+            {
+                Log.Write(nameof(CreateBindingHandler),
+                    "Using fallback mouse button handler for output mode not implementing mouse buttons",
+                    LogLevel.Debug);
+                bindingServiceProvider.AddService(() => detachedMouseButtonHandler);
+            }
 
             if (pointer is IMouseScrollHandler mouseScrollHandler)
                 bindingServiceProvider.AddService(() => mouseScrollHandler);

@@ -32,13 +32,21 @@ namespace OpenTabletDriver.Desktop.Binding
         public void Press(TabletReference tablet, IDeviceReport report)
         {
             if (Enum.TryParse<MouseButton>(Button, true, out var mouseButton))
+            {
                 Pointer?.MouseDown(mouseButton);
+                if (Pointer is ISynchronousPointer synchronousPointer)
+                    synchronousPointer.Flush();
+            }
         }
 
         public void Release(TabletReference tablet, IDeviceReport report)
         {
             if (Enum.TryParse<MouseButton>(Button, true, out var mouseButton))
+            {
                 Pointer?.MouseUp(mouseButton);
+                if (Pointer is ISynchronousPointer synchronousPointer)
+                    synchronousPointer.Flush();
+            }
         }
 
         private static IEnumerable<string>? validButtons;

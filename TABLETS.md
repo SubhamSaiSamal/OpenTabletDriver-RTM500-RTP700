@@ -72,6 +72,7 @@
 | Huion RDS-160                      |     Supported     |
 | Huion RDS-220                      |     Supported     |
 | Huion RTM-500                      |     Supported     | Touch bar is mapped as an absolute wheel.
+| Huion RTP-700                      |     Supported     | Touch bar is mapped as an absolute wheel.
 | Huion RTS-300                      |     Supported     | Uses the same configuration as the Huion H642.
 | Huion RTE-100                      |     Supported     |
 | Huion WH1409                       |     Supported     |
@@ -310,7 +311,6 @@
 | Huion Kamvas Pro 24                |  Missing Features | Touch bar is not yet supported.
 | Huion Kamvas Pro 24 (Gen 3)        |  Missing Features | Touch is not yet supported.
 | Huion Q620M                        |  Missing Features | Wheel button is not yet supported.
-| Huion RTP-700                      |  Missing Features | Touch bar is not yet supported.
 | LifeTec LT9570                     |  Missing Features | Aux buttons and tilt is not yet supported.
 | Monoprice MP1060-HA60              |  Missing Features | Tablet buttons are not yet supported. Windows: Requires Zadig's WinUSB to be installed on interface 0
 | Parblo A640                        |  Missing Features | Aux buttons are not yet supported.
