@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using OpenTabletDriver.Plugin.Tablet;
+using OpenTabletDriver.Plugin.Tablet.Wheel;
 
 namespace OpenTabletDriver.Desktop.Binding
 {
@@ -64,7 +65,11 @@ namespace OpenTabletDriver.Desktop.Binding
                 return;
             }
 
-            HandleWheelDelta(tabletReference, report, ComputeAbsoluteWheelDelta(_lastAbsolutePosition.Value, position.Value));
+            int delta = report is ILinearWheelReport
+                ? (int)position.Value - (int)_lastAbsolutePosition.Value
+                : ComputeAbsoluteWheelDelta(_lastAbsolutePosition.Value, position.Value);
+
+            HandleWheelDelta(tabletReference, report, delta);
 
             _lastAbsolutePosition = position.Value;
         }
