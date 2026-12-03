@@ -1,6 +1,10 @@
-[![GitHub Actions Status](https://github.com/OpenTabletDriver/OpenTabletDriver/actions/workflows/dotnet.yml/badge.svg)](https://github.com/OpenTabletDriver/OpenTabletDriver/actions/workflows/dotnet.yml) [![Total Download Count](https://img.shields.io/github/downloads/OpenTabletDriver/OpenTabletDriver/total.svg)](https://github.com/OpenTabletDriver/OpenTabletDriver/releases/latest)
+<p align="center">
+  <img src="docs/banner.jpg" alt="OpenTabletDriver RTM-500 & RTP-700 Banner" width="760" />
+</p>
 
-# OpenTabletDriver
+# OpenTabletDriver (RTM-500 & RTP-700 Fork)
+
+> **Fork enhancements:** Full **Huion RTM-500** & **Huion RTP-700** 8-step `0xF0` linear touch strip support (`HuionTouchStripReportParser`) and `LinuxArtistMode` virtual mouse-button fallback (`DriverDaemon` + `MouseBinding` flush) for express keys and wheels on Linux. See [OpenTabletArtist-RTM500-RTP700](https://github.com/somewhat69/OpenTabletArtist-RTM500-RTP700) for ready-to-run Windows & Gentoo/Linux builds.
 
 English | [한국어](docs/README_KO.md) | [Español](docs/README_ES.md) | [Русский](docs/README_RU.md) | [简体中文](docs/README_CN.md) | [Français](docs/README_FR.md) | [Deutsch](docs/README_DE.md) | [Português-BR](docs/README_PTBR.md) | [Tiếng Việt](docs/README_VN.md)
 
