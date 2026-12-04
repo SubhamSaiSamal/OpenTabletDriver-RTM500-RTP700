@@ -4,7 +4,7 @@
 
 # OpenTabletDriver (RTM-500 & RTP-700 Fork)
 
-> **Fork enhancements:** Full **Huion RTM-500** & **Huion RTP-700** 8-step `0xF0` linear touch strip support (`HuionTouchStripReportParser`) and `LinuxArtistMode` virtual mouse-button fallback (`DriverDaemon` + `MouseBinding` flush) for express keys and wheels on Linux. See [OpenTabletArtist-RTM500-RTP700](https://github.com/somewhat69/OpenTabletArtist-RTM500-RTP700) for ready-to-run Windows & Gentoo/Linux builds.
+> **Fork enhancements:** Full **Huion RTM-500** & **Huion RTP-700** 8-step `0xF0` linear touch strip support (`HuionTouchStripReportParser`) and `LinuxArtistMode` virtual mouse-button fallback (`DriverDaemon` + `MouseBinding` flush) for express keys and wheels on Linux. See [OpenTabletArtist-RTM500-RTP700](https://github.com/somewhat69/OpenTabletArtist-RTM500-RTP700) for ready-to-run Windows, Linux (`.deb`, `.rpm`, `glibc`/`musl` `.tar.gz`), and macOS (`arm64`/`x64`) builds.
 
 English | [한국어](docs/README_KO.md) | [Español](docs/README_ES.md) | [Русский](docs/README_RU.md) | [简体中文](docs/README_CN.md) | [Français](docs/README_FR.md) | [Deutsch](docs/README_DE.md) | [Português-BR](docs/README_PTBR.md) | [Tiếng Việt](docs/README_VN.md)
 
