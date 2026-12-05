@@ -34,6 +34,9 @@ namespace OpenTabletDriver.Desktop.Binding
 
         public Dictionary<int, WheelBindings> Wheels { get; } = new Dictionary<int, WheelBindings>();
 
+        public event Action? TabletReportHandled;
+        public event Action? OutOfRangeHandled;
+
         public PipelinePosition Position => PipelinePosition.PostTransform;
 
         private readonly TabletReference tablet;
@@ -128,6 +131,7 @@ namespace OpenTabletDriver.Desktop.Binding
 
         private void HandleOutOfRangeReport(TabletReference tablet, IDeviceReport report)
         {
+            OutOfRangeHandled?.Invoke();
             for (var i = 0; i < PenButtons.Count; i++)
             {
                 if (PenButtons.TryGetValue(i, out var binding))
@@ -137,6 +141,7 @@ namespace OpenTabletDriver.Desktop.Binding
 
         private void HandleTabletReport(TabletReference tablet, PenSpecifications pen, ITabletReport report)
         {
+            TabletReportHandled?.Invoke();
             float pressurePercent = (float)report.Pressure / (float)pen.MaxPressure * 100f;
             if (_isEraser)
                 Eraser?.Invoke(tablet, report, pressurePercent > 0);

@@ -478,14 +478,38 @@ namespace OpenTabletDriver.Daemon
                 _ => null
             };
 
+            var fallbackButtonHandler = DesktopInterop.RelativePointer as IMouseButtonHandler;
+            bool needsCursorSafeMouseButtons =
+                SystemInterop.CurrentPlatform == PluginPlatform.Windows
+                && outputMode.GetType().FullName?.StartsWith("VoiDPlugins.OutputMode.WinInk", StringComparison.Ordinal) == true
+                && pointer is IPenActionHandler;
+
             if (pointer is IMouseButtonHandler mouseButtonHandler)
-                bindingServiceProvider.AddService(() => mouseButtonHandler);
-            else if (DesktopInterop.RelativePointer is IMouseButtonHandler detachedMouseButtonHandler)
+            {
+                if (needsCursorSafeMouseButtons && fallbackButtonHandler != null)
+                {
+                    Log.Write(nameof(CreateBindingHandler),
+                        "Using cursor-safe mouse button routing for Windows Ink output mode",
+                        LogLevel.Debug);
+                    var safeHandler = new ReportAwareMouseButtonHandler(
+                        mouseButtonHandler,
+                        fallbackButtonHandler,
+                        pointer as IAbsolutePointer);
+                    bindingHandler.TabletReportHandled += safeHandler.NoteTabletReport;
+                    bindingHandler.OutOfRangeHandled += safeHandler.NoteOutOfRange;
+                    bindingServiceProvider.AddService<IMouseButtonHandler>(() => safeHandler);
+                }
+                else
+                {
+                    bindingServiceProvider.AddService(() => mouseButtonHandler);
+                }
+            }
+            else if (fallbackButtonHandler != null)
             {
                 Log.Write(nameof(CreateBindingHandler),
                     "Using fallback mouse button handler for output mode not implementing mouse buttons",
                     LogLevel.Debug);
-                bindingServiceProvider.AddService(() => detachedMouseButtonHandler);
+                bindingServiceProvider.AddService(() => fallbackButtonHandler);
             }
 
             if (pointer is IMouseScrollHandler mouseScrollHandler)

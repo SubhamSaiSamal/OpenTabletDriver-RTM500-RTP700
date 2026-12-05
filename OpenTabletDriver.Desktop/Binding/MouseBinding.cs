@@ -29,24 +29,27 @@ namespace OpenTabletDriver.Desktop.Binding
         [Property("Button"), PropertyValidated(nameof(ValidButtons))]
         public string? Button { set; get; }
 
-        public void Press(TabletReference tablet, IDeviceReport report)
-        {
-            if (Enum.TryParse<MouseButton>(Button, true, out var mouseButton))
-            {
-                Pointer?.MouseDown(mouseButton);
-                if (Pointer is ISynchronousPointer synchronousPointer)
-                    synchronousPointer.Flush();
-            }
-        }
+        public void Press(TabletReference tablet, IDeviceReport report) => Dispatch(report, press: true);
 
-        public void Release(TabletReference tablet, IDeviceReport report)
+        public void Release(TabletReference tablet, IDeviceReport report) => Dispatch(report, press: false);
+
+        private void Dispatch(IDeviceReport report, bool press)
         {
-            if (Enum.TryParse<MouseButton>(Button, true, out var mouseButton))
+            if (!Enum.TryParse<MouseButton>(Button, true, out var mouseButton))
+                return;
+
+            if (Pointer is IReportMouseButtonHandler reportHandler)
             {
-                Pointer?.MouseUp(mouseButton);
-                if (Pointer is ISynchronousPointer synchronousPointer)
-                    synchronousPointer.Flush();
+                if (press) reportHandler.MouseDown(mouseButton, report);
+                else reportHandler.MouseUp(mouseButton, report);
+                return;
             }
+
+            if (press) Pointer?.MouseDown(mouseButton);
+            else Pointer?.MouseUp(mouseButton);
+
+            if (Pointer is ISynchronousPointer synchronousPointer)
+                synchronousPointer.Flush();
         }
 
         private static IEnumerable<string>? validButtons;
