@@ -54,7 +54,7 @@ namespace OpenTabletDriver.Daemon
         static async Task StartDaemon()
         {
             using var instance = new Instance("OpenTabletDriver.Daemon");
-            if (instance.AlreadyExists)
+            if (instance.AlreadyExists || !UnixNamedPipeGuard.EnsureAvailable("OpenTabletDriver.Daemon"))
             {
                 Console.WriteLine("OpenTabletDriver Daemon is already running.");
                 Thread.Sleep(1000);

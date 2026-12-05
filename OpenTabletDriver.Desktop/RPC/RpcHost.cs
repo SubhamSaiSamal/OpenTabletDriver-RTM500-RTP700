@@ -1,5 +1,6 @@
 using System;
 using System.IO.Pipes;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using OpenTabletDriver.Plugin;
@@ -60,6 +61,18 @@ namespace OpenTabletDriver.Desktop.RPC
         }
 
         private NamedPipeServerStream CreateStream()
+        {
+            try
+            {
+                return CreatePipeStream();
+            }
+            catch (SocketException ex) when (!OperatingSystem.IsWindows() && ex.SocketErrorCode == SocketError.AddressAlreadyInUse && UnixNamedPipeGuard.TryRemoveStaleSocket(pipeName))
+            {
+                return CreatePipeStream();
+            }
+        }
+
+        private NamedPipeServerStream CreatePipeStream()
         {
             return new NamedPipeServerStream(
                 pipeName,
