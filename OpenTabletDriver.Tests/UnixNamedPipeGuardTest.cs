@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.IO.Pipes;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using OpenTabletDriver.Desktop.RPC;
 using Xunit;
 
@@ -9,6 +10,9 @@ namespace OpenTabletDriver.Tests
 {
     public class UnixNamedPipeGuardTest
     {
+        [DllImport("libc", EntryPoint = "rename", CharSet = CharSet.Ansi, SetLastError = true)]
+        private static extern int PosixRename(string oldPath, string newPath);
+
         private static string CreateShortUnixSocketPath()
         {
             return Path.Combine("/tmp", $"otd-{Guid.NewGuid():N}"[..16]);
@@ -43,14 +47,19 @@ namespace OpenTabletDriver.Tests
         {
             Skip.If(OperatingSystem.IsWindows(), "Unix domain socket pipes are Unix-only.");
 
+            var boundTempPath = CreateShortUnixSocketPath();
             var socketPath = CreateShortUnixSocketPath();
+            TryDelete(boundTempPath);
             TryDelete(socketPath);
             try
             {
                 using (var dead = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified))
                 {
-                    dead.Bind(new UnixDomainSocketEndPoint(socketPath));
+                    dead.Bind(new UnixDomainSocketEndPoint(boundTempPath));
                     dead.Listen(1);
+                    // Move the socket inode away before Dispose() so Socket's cleanup cannot unlink it,
+                    // leaving a real ECONNREFUSED socket file identical to a SIGKILL'd daemon.
+                    Assert.Equal(0, PosixRename(boundTempPath, socketPath));
                 }
 
                 Assert.True(Path.Exists(socketPath));
@@ -67,6 +76,7 @@ namespace OpenTabletDriver.Tests
             }
             finally
             {
+                TryDelete(boundTempPath);
                 TryDelete(socketPath);
             }
         }
